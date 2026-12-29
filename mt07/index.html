@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;color:#182938;font:14px Arial,"Microsoft JhengHei",sans-serif;background:#f5f7fa}header,footer,.bar,.row{display:flex;align-items:center;gap:10px}header{height:66px;background:#102332;color:white;padding:0 22px}header b{font:italic 900 25px Arial;letter-spacing:-1px}header i{color:#51dfbd}header span{color:#a3bdcc;font-size:12px}input,button,select{font:inherit;color:inherit;border:1px solid #d5e0e6;border-radius:7px;padding:9px;background:white}button,select{cursor:pointer}button:hover{background:#e2f5ef}header input{margin-left:auto;width:min(35vw,390px);background:#213b4b;color:white;border-color:#426070}input::placeholder{color:#adc3cf}main{display:grid;grid-template-columns:220px 1fr 316px;height:calc(100dvh - 66px)}aside,article{background:white;display:flex;flex-direction:column;min-height:0;border:1px solid #dce5ea}.scroll{overflow:auto;scrollbar-width:thin;flex:1}h3{margin:0;padding:18px;font-size:14px;border-bottom:1px solid #e4eaee}small{color:#628092;font:12px Consolas,monospace}button.item{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:0;border-bottom:1px solid #edf1f4;border-radius:0;padding:13px 16px;line-height:1.5}.item.active,.on{color:#006951;background:#d9f6ed;font-weight:bold}.item small{display:block;margin-top:3px}.num{background:#edf2f5;padding:4px 6px;border-radius:5px;font:13px Consolas;color:#49657a}.active .num{background:#006f5c;color:white}section{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(#ccd7df 0.75px,transparent 1px) 0 0/17px 17px}.bar,footer{padding:12px 16px;background:#f5f7fa;flex-wrap:wrap}.bar strong{font-size:18px;margin-right:auto}#area{flex:1;position:relative;min-height:0}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}footer{justify-content:center;font-size:12px;color:#476379}footer button{padding:6px 11px}#details{padding:16px;background:#f0faf7;border-top:3px solid #119579;max-height:36%;overflow:auto}#details b{font-size:17px}code{font-size:15px;color:#006e59;user-select:all}p{line-height:1.6;margin:6px 0}#msg{font-size:12px;text-align:center;color:#546f80;padding:6px 10px;background:#f5f7fa}input[type=range]{accent-color:#008973;width:95px}select{display:none;max-width:100%}#hint{color:#627888;font-size:12px}#detailTitle{display:flex;justify-content:space-between}#details button{padding:3px 8px}#parts{overflow-anchor:none}
 @media(max-width:1050px){aside{display:none}main{grid-template-columns:1fr 290px}select{display:block}.bar strong{display:none}}
 @media(max-width:700px){main{display:flex;flex-direction:column;height:auto}section{height:65dvh}article{height:60dvh}header{height:54px;padding:0 10px}header span,header .title{display:none}header input{width:60vw}.bar,footer{padding:6px;gap:5px}.bar button,.bar select{font-size:12px;padding:6px}#details{max-height:42%}footer{gap:4px}#msg{font-size:11px}}
-#layers button{font-size:12px;padding:6px;margin:2px}#motor{background:radial-gradient(ellipse,#fff,#e1e9ef)} #motor canvas{left:0;top:0} #pins{position:absolute;inset:0;pointer-events:none}#pins button{position:absolute;pointer-events:auto;font-size:11px;line-height:14px;padding:4px 6px;border-radius:5px;box-shadow:0 2px 5px #15334418}#sets{text-align:center;padding:5px;background:#e5edf1}#sets button{padding:5px 9px;margin:1px;font-size:12px}#names{display:inline-block}#sets[hidden]{display:none}@media(max-width:700px){section{height:83dvh}.bar{gap:3px}.bar select{max-width:30%}#sets button{padding:4px}} </style>
+#layers button{font-size:12px;padding:6px;margin:2px}#motor{background:radial-gradient(ellipse,#fff,#e1e9ef)} #motor canvas{left:0;top:0} #pins{position:absolute;inset:0;pointer-events:none}#pins button{position:absolute;pointer-events:auto;font-size:11px;line-height:14px;padding:4px 6px;border-radius:5px;box-shadow:0 2px 5px #15334418}#sets{text-align:center;padding:5px;background:#e5edf1}#sets button{padding:5px 9px;margin:1px;font-size:12px}#names{display:inline-block}#sets[hidden]{display:none}@media(max-width:700px){section{height:83dvh}.bar{gap:3px}.bar select{max-width:30%}#sets button{padding:4px}} #sets button:nth-child(n+6):nth-child(-n+9){border-color:#74b8ad}#sets button{padding:5px 6px}#pins button{max-width:126px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
 <header><b>MT<i>-07</i></b><div class=title>零件圖鑑</div><span>MT07A　/　1XBD</span><input id=q type=search placeholder="搜尋全部零件名稱、料號或圖組"></header>
 <main><aside><h3>圖組目錄　<small>47 FIGURES</small></h3><div class=scroll id=nav></div></aside>
-<section><div class=bar><strong id=title></strong><select id=sel></select><button class=on id=whole>整車 3D</button><button id=explode>3D 爆炸圖</button><button hidden id=three>3D 示意</button><button id=flat>原圖</button><button id=tags>項次</button></div>
+<section><div class=bar><strong id=title></strong><select id=sel></select><button class=on id=whole>整車 3D</button><button id=engine>引擎拆解</button><button id=explode>3D 爆炸圖</button><button hidden id=three>3D 示意</button><button id=flat>原圖</button><button id=tags>項次</button></div>
 <div id=sets hidden></div><button hidden id=names>標籤</button><div id=area><div hidden id=motor style="position:absolute;inset:0;touch-action:none"></div><canvas id=cv></canvas></div>
 <div id=layers hidden style="text-align:center"><button id=solo>單獨檢視</button></div><footer><button id=minus>−</button><span id=pct></span><button id=plus>＋</button><button id=reset>重設</button> 分離 <input id=depth type=range min=0 max=100 value=32><span id=hint></span></footer>
 <div id=msg></div></section>
@@ -219,21 +219,122 @@ part(1,9,72,156,s*30);rod([922,595,s*65],[922,692,s*65],10,white);rod([922,632,s
 part(28,1,-66,330,0);pipe([[153,858,s*128],[241,820,s*148],[347,787,s*144],[453,783,s*121],[547,798,s*92]],2.3,dark)
 part(27,s>0?21:1,45,268,s*250);pipe([[715,850,s*162],[815,904,s*191],[933,913,s*205],[1015,856,s*179]],4,blue)
 }
+const detailStart=groups.length
+{
+const steel=0x92a4b2,alloy=0xc1cbd2,bronze=0xc88946,iron=0x536477,seal=0x263342
+let f=1
+function item(k,dx=0,dy=0,dz=0){part(f,k,dx,dy,dz);group.userData.detail=true}
+function shaft(x,y,z,r,l,c,N=32){rod([x-l/2,y,z],[x+l/2,y,z],r,c,r,N)}
+function up(x,y,z,r,l,c,N=28){rod([x,y-l/2,z],[x,y+l/2,z],r,c,r,N)}
+function ring(x,y,z,r,t,w,c,axis=0,arc=2*pi){
+ let p=new T.Shape;p.absarc(0,0,r,0,arc,false)
+ if(arc<2*pi){p.absarc(0,0,r-t,arc,0,true);p.closePath()}else{let h=new T.Path;h.absarc(0,0,r-t,0,2*pi,true);p.holes.push(h)}
+ let geo=new T.ExtrudeGeometry(p,{depth:w,bevelEnabled:false,curveSegments:18});geo.translate(0,0,-w/2)
+ let m=add(geo,c,[x,y,z]);if(axis===0)m.rotation.y=pi/2;if(axis===1)m.rotation.x=-pi/2;return m
+}
+function bolt(x,y,z,l,r=3){up(x,y-l/2,z,r,l,steel);up(x,y,z,1.85*r,r*1.6,alloy,6);up(x,y-r,z,2*r,1,iron);up(x,y+r*.8,z,.9*r,.5,seal,6)}
+function spring(x,y,z,r,l,t=1.4,turns=6){pipe(Array.from({length:61},(_,i)=>[x+r*cs(i*pi*turns/30),y+i*l/60,z+r*sn(i*pi*turns/30)]),t,steel)}
+function gear(x,y,z,r,c){ring(x,y,z,r,5,7,c);ring(x,y,z,12,6,10,c);for(let i=0;i<6;i++){let a=i*pi/3;rod([x,y+10*cs(a),z+10*sn(a)],[x,y+(r-3)*cs(a),z+(r-3)*sn(a)],4,c)}
+for(let i=0;i<32;i++){let a=i*pi/16;box([x,y+r*cs(a),z+r*sn(a)],7,5,4,c).rotation.x=a}}
+function plate(y,h,c,R){let a=new T.Shape;a.moveTo(-114,-55);for(let [x,z] of [[-100,-68],[89,-68],[115,-49],[115,49],[89,68],[-100,68],[-114,55]])a.lineTo(x,z);a.closePath()
+for(let s of [-1,1]){let hole=new T.Path;hole.absarc(49*s,0,R,0,pi*2,true);a.holes.push(hole);for(let t of [-1,1])for(let x of [-94,0,94])if(s===1){let q=new T.Path;q.absarc(x,t*51,5,0,pi*2,true);a.holes.push(q)}}
+let geo=new T.ExtrudeGeometry(a,{depth:h,bevelEnabled:false});add(geo,c,[0,y,0]).rotation.x=-pi/2}
+item(1);plate(-27,46,steel,32)
+for(let s of [-1,1]){ring(49*s,-22,0,34,4,28,iron,1);for(let t of [-1,1]){ring(49*s,0,t*67,22,6,30,iron,2);for(let x of [24,74])ring(x*s,26,32*t,18,6,18,steel)}}
+for(let i=0;i<4;i++)plate(-21+i*9,2,iron,34)
+item(14,0,-86,0);plate(-29,1.5,bronze,40)
+item(20,0,83,0);plate(40,2,seal,24)
+item(11,0,138,0);plate(42,8,iron,16);for(let t of [-1,1])shaft(0,52,t*36,20,209,iron)
+for(let s of [-1,1]){
+item(9,s*22,62,0);up(49*s,6,0,6,28,steel);up(49*s,27,0,5,28,white);up(49*s,13,0,9,7,alloy,6);up(49*s,43,0,3,8,iron)
+for(let j=0;j<4;j++)up(49*s,24+3*j,0,5.8,1.7,white)
+for(let t of [-1,1]){
+item(8,s*46,-15,98);disc(s*49+t*25,0,78,3,37,steel)
+item(21,s*29,207,t*12);bolt(77*s,73,37*t,29,4)
+item(22,s*29,177,t*12);ring(77*s,69,37*t,11,6,6,seal,1)
+if(t>0){item(13,s*84,38,-65);bolt(s*103,26,t*37,28)}
+for(let d of [-1,1]){item(2,s*24,-44,t*40);ring(49*s+18*d,1,22*t,6,3,26,bronze,1)}
+for(let a of [18,55,92]){item(5,s*45,69,t*80);bolt(a*s,31,50*t,53,4)}
+}
+for(let k of [3,4,15]){item(k,s*58,-45,(k===15?1:k-4)*35);ring(95*s,-20,(k===15?1:k-4)*40,5,2,17,steel,1)}
+}
+for(let t of [-1,1])for(let x of [-94,0,94]){item(12,0,113,t*59);bolt(x,45,t*51,23);item(19,172,37,0);shaft(126,x*.18,t*42,3,30,alloy);shaft(142,x*.18,t*42,6,6,iron,6)}
+for(let k of [16,17,18]){item(k,55+(k-16)*39,0,0);box([118+(k-16)*4,0,0],k===16?7:2,47,108,[iron,steel,bronze][k-16])}
+item(6,-97,0,0);shaft(-114,0,0,10,15,iron,6);item(7,-54,0,0);oval([-108,0,0],5,5,5,metal);item(10,-88,-22,50);bolt(-99,0,40,22)
+f=2;item(1);shaft(0,0,0,18,54,steel);for(let s of [-1,1])shaft(110*s,0,0,18,82,steel)
+for(let s of [-1,1]){
+ let x=49*s,y=s<0?34.3:0,z=s>0?34.3:0,Y=y+Math.sqrt(112**2-z*z)
+ item(1);shaft(x,y,z,16,45,alloy)
+ for(let t of [-1,1]){let a=x+t*23;shaft(a,0,0,39,16,iron);shaft(a,-y*.56,-z*.56,35,15,iron);rod([a,0,0],[a,y,z],16,steel)}
+ item(2,s*24,60,0);ring(x,y,z,25,7,18,iron);ring(x,Y,0,14,5,17,steel);rod([x,y+19,z*.83],[x,Y-10,0],10,steel,7);rod([x+7,y+20,z*.82],[x+5,Y-11,0],2,iron)
+ item(3,s*26,10,34);bolt(x,y-8,z+21,30,3)
+ for(let t of [-1,1]){item(4,s*24,55+t*27,t*18);ring(x,y,z,18,2,17,bronze,0,pi).rotateZ(t>0?0:pi)
+ item(9,s*52+t*54,157,0);ring(x+t*34,Y,0,11,1.6,2,iron,0,5.6)}
+ item(6,s*52,157,0);ring(x,Y,0,39.9,4,41,alloy,1);up(x,Y+21,0,40,6,steel);for(let a of [5,11,17])ring(x,Y+a,0,40,2,2,iron,1);shaft(x,Y,0,9,82,iron)
+ item(7,s*52,198,0);for(let a of [5,11,17])ring(x,Y+2*a,0,40.8,2.3,2.3,bronze,1,6.1)
+ item(8,s*54,157,74);ring(x,Y,0,9,3,69,steel)
+}
+for(let i of [-1,0,1])for(let s of [-1,1]){item(5,i*19,s*51,0);ring(91*i,0,0,22,4,17,bronze,0,pi).rotateZ(s>0?0:pi);item(22,i*13,-145+s*25,0);ring(82*i,-71,0,15,3,16,bronze,0,pi).rotateZ(s>0?0:pi)}
+item(10,63,30,0);box([131,18,0],23,6,6,bronze);item(11,128,0,0);shaft(158,0,0,7,24,metal,6);item(12,83,0,0);ring(150,0,0,14,7,3,iron)
+item(13,0,-145,0);shaft(0,-71,0,12,193,steel);for(let s of [-1,1])shaft(51*s,-66,0,23,36,iron)
+item(14,-21,-145,0);shaft(-98,-71,0,20,18,iron)
+item(15,-49,-145,0);ring(-108,-71,0,19,9,8,seal)
+item(16,-81,-145,0);gear(-117,-71,0,39,steel)
+for(let i=0;i<8;i++){let y=-71+26*cs(i*pi/4),z=26*sn(i*pi/4);item(17,-120,-145,0);spring(-123,y-5,z,3,11,.85,4);item(18,-148,-145,0);shaft(-125,y,z,2,10,gold)}
+item(19,-179,-145,0);ring(-132,-71,0,36,29,4,iron);item(20,-74,-114,0);box([-99,-60,0],20,4,5,bronze);item(21,-204,-145,0);shaft(-138,-71,0,7,16,metal,6)
+f=3
+for(let s of [-1,1])for(let x of [-67,-31,31,67]){
+ function valve(k,dy){item(k,x*.52,dy,s*44);group.position.set(0,0,0)}
+ let z=24*s
+ valve(s<0?1:2,-51);up(x,0,z,3,86,alloy);up(x,-43,z,s<0?15:13,3,steel);rod([x,-42,z],[x,-32,z],12,steel,3)
+ valve(s<0?3:4,12);spring(x,4,z,10,37,1.65,7)
+ valve(5,45);ring(x,42,z,13,9,4,steel,1)
+ for(let side of [-1,1]){valve(6,60);ring(x+side*2,42,z,5,2,7,bronze,1,3.05).rotateZ(side>0?0:pi)}
+ valve(7,-10);ring(x,6,z,6,3,9,seal,1);ring(x,9,z,6.3,1,2,gold,1)
+ valve(8,-28);ring(x,3,z,13,7,2,iron,1)
+ valve(9,98);ring(x,42,z,14,2,22,steel,1);up(x,53,z,14,3,alloy)
+ valve(10,82);up(x,47,z,5,2.5,bronze)
+}
+f=4
+for(let s of [-1,1]){
+ let z=46*s
+ item(s<0?1:5,0,0,s*84);shaft(0,60,z,12,239,steel)
+ for(let x of [-68,-31,31,68]){shaft(x,60,z,17,13,iron);shaft(x,67,z+s*5,13,12,iron);shaft(x-9,60,z,15,4,alloy)}
+ item(s<0?2:4,-72,0,s*84);gear(-123,60,z,34,iron)
+ for(let t of [-1,1]){item(s<0?3:8,-120,0,s*84);shaft(-129,60+t*16,z,4,22,alloy);shaft(-141,60+t*16,z,6,5,steel,6)}
+}
+item(6,85,0,84);shaft(123,60,46,10,11,seal);item(7,-101,-34,108);shaft(-123,57,45,13,9,bronze)
+for(let k of [9,10]){item(k,0,k===9?77:40,84);shaft(k===9?-74:24,60,46,4,k===9?68:125,bronze)}
+item(11,58,49,84);up(87,60,46,2,25,steel)
+item(12,-180,0,0)
+let curve=new T.CatmullRomCurve3([[60,-81],[94,-46],[94,46],[60,81],[-120,23],[-141,0],[-120,-23]].map(([y,z])=>V(-123,y,z)),true)
+add(new T.TubeGeometry(curve,140,4,8,true),iron)
+for(let p of curve.getSpacedPoints(72))shaft(p.x,p.y,p.z,3,12,alloy,10)
+for(let s of [-1,1]){item(s<0?18:19,-66,0,115*s);pipe([[-123,32,s*74],[-123,-42,s*57],[-123,-111,s*31]],8,seal);for(let a=0;a<8;a++)shaft(-123,24-a*18,s*(71-a*5),5,18,steel)}
+item(13,0,0,146);disc(-123,-38,86,15,65,steel);disc(-123,-38,88,24,7,iron)
+item(14,0,0,208);disc(-123,-38,119,8,19,alloy,6)
+for(let k of [15,16]){item(k,0,0,k===15?185:102);ring(-123,-38,k===15?117:84,18,7,3,bronze,2)}
+for(let s of [-1,1]){item(17,0,0,192);disc(-123,-38+s*19,96,4,24,alloy)}
+item(20,-140,-10,95);shaft(-123,-111,31,6,43,steel)
+}
+
+
 
 let az=.44,alt=.18,dist=3050,target=V(665,583,0),focus=[],ray=new T.Raycaster,down,isolated=false
 let scope=0,amount=0,anim=0,showNames=true
-const presets=['整車','前輪','後輪','引擎','油箱'],centers=[[665,583,0],[1400,300,0],[0,315,0],[775,478,0],[845,870,0]]
+const presets=['整車','前輪','後輪','引擎','油箱','汽缸頭','曲軸活塞','氣門','凸輪正時'],centers=[[665,583,0],[1400,300,0],[0,315,0],[775,478,0],[845,870,0],[0,22,0],[0,49,0],[0,10,0],[0,-15,0]]
 const overlay=document.createElement('div');overlay.id='pins';el.append(overlay)
 const axes=new T.Group;scene.add(axes)
+for(let f=1;f<=4;f++)for(let r of D[f-1].rows)if(!groups.some(a=>a.userData.detail&&a.userData.f===f&&a.userData.k===r[0]))throw Error('Missing '+f+' '+r[0])
 for(let a of groups){
  let {f,k,dir}=a.userData
  a.userData.mid=new T.Box3().setFromObject(a).getCenter(V())
  let line=new T.Line(new T.BufferGeometry().setFromPoints([V(),V()]),new T.LineDashedMaterial({color:0x537582,dashSize:12,gapSize:10,transparent:true,opacity:.58}))
  axes.add(line);a.userData.line=line
 }
-function included({f,k}){return [true,f===29||f===30,(f===31&&k!==21)||f===32,f<=13,f===26||f===27][scope]}
+function included({f,k,detail}){if(scope>=5||detail)return !!detail&&scope===f+4;return [true,f===29||f===30,(f===31&&k!==21)||f===32,f<=13,f===26||f===27][scope]}
 function offset({f,k,dir,mid}){
- let s=Math.sign(mid.z)||1
+ if(scope>=5)return dir;let s=Math.sign(mid.z)||1
  if(scope===1||scope===2){
  if(f===30||f===32)return k===1?V(0,0,420*s):k===2?V(0,0,530*s):V(-165,142,538*s)
  if(k===1)return V()
@@ -249,7 +350,7 @@ function offset({f,k,dir,mid}){
 function positionGroup(a){
  let d=a.userData;a.visible=included(d)&&(!isolated||focus.includes(a))&&!hidden.has(category(a))
  a.position.copy(offset(d)).multiplyScalar(amount)
- let l=d.line;l.visible=a.visible&&!isolated&&amount>.03&&a.position.length()>25&&(scope||focus.includes(a)||[19,26,28,29,31,12,6,42,11].includes(d.f))
+ let l=d.line;l.visible=a.visible&&!isolated&&amount>.03&&a.position.length()>25&&(scope&&scope<5||focus.includes(a)||[19,26,28,29,31,12,6,42,11].includes(d.f))
  if(l.visible){let p=d.mid,q=p.clone().add(a.position),at=l.geometry.attributes.position;at.setXYZ(0,p.x,p.y,p.z);at.setXYZ(1,q.x,q.y,q.z);at.needsUpdate=true;l.frustumCulled=false;l.computeLineDistances()}
 }
 function annotate(w,h){
@@ -261,7 +362,7 @@ function annotate(w,h){
  if(!a.visible||used.has(key)||(!scope&&!focus.includes(a)&&!['26-1','28-1','29-1','31-1','12-1','6-1','42-1','11-1','19-1','25-1','33-1'].includes(key)))continue
  let p=mid.clone().add(a.position).project(cam),x=(p.x+1)*w/2,y=(1-p.y)*h/2
  if(x<0||x>w||y<0||y>h||p.z>1)continue
- let side=x>w/2?1:0
+ let side=x>w/2?1:0;if(scope>=5&&cols[side].length>cols[1-side].length+2)side=1-side
  if(cols[side].length>=Math.floor((h-12)/30))continue
  used.add(key);cols[side].push({f,k,x,y,active:focus.includes(a)})
  }
@@ -275,18 +376,18 @@ function annotate(w,h){
  })})
  overlay.insertAdjacentHTML('afterbegin','<svg width="100%" height="100%">'+svg+'</svg>')
 }
-function frameScene(){target.set(...centers[scope]);if(!scope)target.y+=amount*178;dist=[3050,1700,1700,2100,1500][scope]+amount*[2470,2100,2100,1260,1150][scope];$('pct').textContent=Math.round(amount*100)+'% 分離'}
+function frameScene(){target.set(...centers[scope]);if(!scope)target.y+=amount*178;dist=[3050,1700,1700,2100,1500,640,840,500,830][scope]+amount*[2470,2100,2100,1260,1150,390,650,310,460][scope];$('pct').textContent=Math.round(amount*100)+'% 分離'}
 function go(t,auto=true){
  cancelAnimationFrame(anim);let start=performance.now(),from=amount
  function step(now){let p=auto?Math.min(1,(now-start)/640):1;amount=from+(t-from)*p*p*(3-2*p);$('depth').value=amount*100;frameScene();drawBike();if(p<1)anim=requestAnimationFrame(step)}
  step(start)
 }
 function preset(i){
- scope=i;clearHide();focus=[];az=i===1||i===2?1.01:.61;alt=.28
- load([0,28,30,11,25][i]);view(true);go(1)
+ cancelAnimationFrame(anim);amount=0;scope=i;frameScene();clearHide();focus=[];az=i>=5?(i===8?.98:.49):i===1||i===2?1.01:.61;alt=i===7?.48:.27
+ load([0,28,30,11,25,0,1,2,3][i]);view(true);go(1)
 }
 presets.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>preset(i);$('sets').append(b)})
-$('explode').onclick=()=>preset(0)
+$('engine').onclick=()=>preset(j<4?j+5:6);$('explode').onclick=()=>preset(0)
 $('names').onclick=()=>{showNames=!showNames;drawBike()}
 for(let ev of ['pointerdown','pointerup','pointermove','wheel'])overlay.addEventListener(ev,e=>e.stopPropagation())
 
@@ -297,26 +398,33 @@ gl.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()
 let R=dist*Math.max(1,1.12/cam.aspect)
 cam.position.copy(target).add(V(R*sn(az)*cs(alt),R*sn(alt),R*cs(az)*cs(alt)));cam.lookAt(target)
 for(let g of groups){positionGroup(g);for(let m of g.children)m.material.emissive.set(focus.includes(g)?0x006846:0)}
+$('engine').classList.toggle('on',scope>=5)
+for(let b of $('layers').children)if(b.id!=='solo')b.hidden=scope>=5
 gl.render(scene,cam);annotate(w,h)
-$('sets').hidden=el.hidden||!amount&&!scope;$('names').classList.toggle('on',showNames);$('explode').classList.toggle('on',amount>0);$('whole').classList.toggle('on',!amount);[...$('sets').children].forEach((b,i)=>{if(i<5)b.classList.toggle('on',scope===i)})
-if(amount>0)$('msg').textContent='圖組 · 項次　｜　點標籤查料號 · 位置及拆分方向為示意，非維修順序'
+$('sets').hidden=el.hidden||!amount&&!scope;$('names').classList.toggle('on',showNames);$('explode').classList.toggle('on',amount>0);$('whole').classList.toggle('on',!amount);[...$('sets').children].forEach((b,i)=>{if(i<9)b.classList.toggle('on',scope===i)})
+if(scope>=5) $("msg").textContent="引擎拆解示意 · 點零件或右側項次，再按單獨檢視 · 尺寸與分離方向為估算";else if(amount>0)$('msg').textContent='圖組 · 項次　｜　點標籤查料號 · 位置及拆分方向為示意，非維修順序'
 }
 let hidden=new Set,category=g=>{let f=g.userData.f;return [26,27].includes(f)?'油箱與護蓋':[20,21,28,43].includes(f)?'車身與座墊':[19,22,23].includes(f)?'車架與後臂':f<=13?'引擎與管路':f>=29&&f<=32?'輪組與煞車':'其他'}
 for(let name of new Set(groups.map(category))){let b=document.createElement('button');b.textContent=name;b.className='on';b.onclick=()=>{if(hidden.has(name))hidden.delete(name);else hidden.add(name);b.classList.toggle('on',!hidden.has(name));drawBike()};$('layers').append(b)}
 function clearHide(){hidden.clear();for(let b of $('layers').children)if(b.id!=="solo")b.classList.add('on');isolated=false;$('solo').classList.remove('on')}
-function view(active){if(!active){cancelAnimationFrame(anim);$("sets").hidden=true;$("explode").classList.remove("on")};el.hidden=!active;cv.hidden=active;$('layers').hidden=!active;$('whole').classList.toggle('on',active);$('tags').hidden=active
+function view(active){if(!active){$("engine").classList.remove("on");cancelAnimationFrame(anim);$("sets").hidden=true;$("explode").classList.remove("on")};el.hidden=!active;cv.hidden=active;$('layers').hidden=!active;$('whole').classList.toggle('on',active);$('tags').hidden=active
  if(active){$('depth').disabled=false;$('hint').textContent='拖曳旋轉 · 右鍵平移 · 滾輪縮放';$('msg').textContent='整車外觀近似建模 · 點選總成查料號，未獨立建模的項次請見原圖';$('flat').classList.remove('on');$('pct').textContent=Math.round(305000/dist)+'%';drawBike()}
  else{mode=false;render()}}
-function select(f,k,move){focus=groups.filter(g=>g.userData.f===f&&g.userData.k===k);clearHide()
+function select(f,k,move){
+cancelAnimationFrame(anim)
+if(move&&f<=4&&scope!==f+4){scope=f+4;amount=1;$('depth').value=100;frameScene();drawBike()}
+if(move&&f>4&&scope>=5){scope=0;amount=0;$('depth').value=0;frameScene();drawBike()}
+focus=groups.filter(g=>g.userData.f===f&&g.userData.k===k&&!!g.userData.detail===(scope>=5));clearHide()
+if(scope>=5){view(true);return}
  if(!focus.length){view(false);return}
  if(move){if(!included({f,k})){scope=0;drawBike()}let bounds=new T.Box3;for(let g of focus)bounds.expandByObject(g);bounds.getCenter(target);dist=Math.max(900,bounds.getSize(V()).length()*2.35);az=target.z<0?2.9:.24;alt=.22}
  view(true)}
 function home(){cancelAnimationFrame(anim);scope=amount=0;az=.44;alt=.18;dist=3050;target.set(665,583,0);clearHide();focus=[];$('depth').value=0;view(true)}
 $('whole').onclick=home;$('flat').onclick=()=>{reset();view(false)}
 $('reset').onclick=()=>el.hidden?reset():home()
-$('solo').onclick=()=>{if(!focus.length)focus=groups.filter(a=>a.userData.f===j+1&&a.userData.k===n);if(!focus.length)return view(false);isolated=!isolated;$('solo').classList.toggle('on',isolated);if(isolated){let b=new T.Box3;focus.forEach(g=>b.expandByObject(g));b.getCenter(target);dist=Math.max(500,b.getSize(V()).length()*2.3)}else{frameScene()}view(true)}
+$('solo').onclick=()=>{if(!focus.length)focus=groups.filter(a=>a.userData.f===j+1&&a.userData.k===n&&included(a.userData));if(!focus.length)return view(false);isolated=!isolated;$('solo').classList.toggle('on',isolated);if(isolated){let b=new T.Box3;focus.forEach(g=>b.expandByObject(g));b.getCenter(target);dist=Math.max(52,b.getSize(V()).length()*2.3)}else{frameScene()}view(true)}
 $('depth').oninput=()=>el.hidden?render():(isolated=false,$("solo").classList.remove("on"),go(+$("depth").value/100,false))
-function z(r){if(el.hidden)return magnify(r);dist=Math.max(120,Math.min(9500,dist/r));view(true)}
+function z(r){if(el.hidden)return magnify(r);dist=Math.max(35,Math.min(9500,dist/r));view(true)}
 $('plus').onclick=()=>z(1.3);$('minus').onclick=()=>z(1/1.3)
 el.onwheel=e=>{e.preventDefault();z(Math.exp(-e.deltaY*.001))};el.oncontextmenu=e=>e.preventDefault()
 el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);down=[e.clientX,e.clientY,az,alt,target.clone(),e.button===2||e.shiftKey]}
@@ -324,10 +432,11 @@ el.onpointermove=e=>{if(!down)return;let [x,y,a,b,t,p]=down,u=e.clientX-x,v=e.cl
 el.onpointerup=e=>{if(!down)return;let [x,y]=down;down=null;if(Math.hypot(e.clientX-x,e.clientY-y)>5)return;let r=el.getBoundingClientRect();ray.setFromCamera({x:(x-r.left)*2/r.width-1,y:1-(y-r.top)*2/r.height},cam);let m=ray.intersectObjects(meshes.filter(m=>m.parent.visible),false)[0];if(m){let {f,k}=m.object.parent.userData;load(f-1,k);select(f,k,false)}}
 el.onpointercancel=()=>down=null
 let old=$('parts').onclick;$('parts').onclick=e=>{let b=e.target.closest('button');if(!b)return;let a=!el.hidden||$('q').value;old(e);if(a)select(j+1,n,true)}
-Array.from($('nav').children).forEach((b,i)=>b.onclick=()=>{load(i);view(false)})
-$('sel').onchange=e=>{load(+e.target.value);view(false)}
-$('sets').append($('names'));new ResizeObserver(drawBike).observe(el);home()
+Array.from($('nav').children).forEach((b,i)=>b.onclick=()=>{if(i<4)preset(i+5);else{load(i);view(false)}})
+$('sel').onchange=e=>{let i=+e.target.value;if(i<4)preset(i+5);else{load(i);view(false)}}
+$('sets').append($('names'));new ResizeObserver(drawBike).observe(el);home();if(location.hash==='#engine')preset(6)
 }
 try{bike()}catch(e){console.error(e);$('motor').hidden=true;$('whole').textContent='需啟用 WebGL';$('layers').hidden=true;mode=false;render()}
+
 
 </script></html>
