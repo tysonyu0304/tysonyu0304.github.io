@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;color:#182938;font:14px Arial,"Microsoft JhengHei",sans-serif;background:#f5f7fa}header,footer,.bar,.row{display:flex;align-items:center;gap:10px}header{height:66px;background:#102332;color:white;padding:0 22px}header b{font:italic 900 25px Arial;letter-spacing:-1px}header i{color:#51dfbd}header span{color:#a3bdcc;font-size:12px}input,button,select{font:inherit;color:inherit;border:1px solid #d5e0e6;border-radius:7px;padding:9px;background:white}button,select{cursor:pointer}button:hover{background:#e2f5ef}header input{margin-left:auto;width:min(35vw,390px);background:#213b4b;color:white;border-color:#426070}input::placeholder{color:#adc3cf}main{display:grid;grid-template-columns:220px 1fr 316px;height:calc(100dvh - 66px)}aside,article{background:white;display:flex;flex-direction:column;min-height:0;border:1px solid #dce5ea}.scroll{overflow:auto;scrollbar-width:thin;flex:1}h3{margin:0;padding:18px;font-size:14px;border-bottom:1px solid #e4eaee}small{color:#628092;font:12px Consolas,monospace}button.item{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:0;border-bottom:1px solid #edf1f4;border-radius:0;padding:13px 16px;line-height:1.5}.item.active,.on{color:#006951;background:#d9f6ed;font-weight:bold}.item small{display:block;margin-top:3px}.num{background:#edf2f5;padding:4px 6px;border-radius:5px;font:13px Consolas;color:#49657a}.active .num{background:#006f5c;color:white}section{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(#ccd7df 0.75px,transparent 1px) 0 0/17px 17px}.bar,footer{padding:12px 16px;background:#f5f7fa;flex-wrap:wrap}.bar strong{font-size:18px;margin-right:auto}#area{flex:1;position:relative;min-height:0}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}footer{justify-content:center;font-size:12px;color:#476379}footer button{padding:6px 11px}#details{padding:16px;background:#f0faf7;border-top:3px solid #119579;max-height:36%;overflow:auto}#details b{font-size:17px}code{font-size:15px;color:#006e59;user-select:all}p{line-height:1.6;margin:6px 0}#msg{font-size:12px;text-align:center;color:#546f80;padding:6px 10px;background:#f5f7fa}input[type=range]{accent-color:#008973;width:95px}select{display:none;max-width:100%}#hint{color:#627888;font-size:12px}#detailTitle{display:flex;justify-content:space-between}#details button{padding:3px 8px}#parts{overflow-anchor:none}
 @media(max-width:1050px){aside{display:none}main{grid-template-columns:1fr 290px}select{display:block}.bar strong{display:none}}
 @media(max-width:700px){main{display:flex;flex-direction:column;height:auto}section{height:65dvh}article{height:60dvh}header{height:54px;padding:0 10px}header span,header .title{display:none}header input{width:60vw}.bar,footer{padding:6px;gap:5px}.bar button,.bar select{font-size:12px;padding:6px}#details{max-height:42%}footer{gap:4px}#msg{font-size:11px}}
-#layers button{font-size:12px;padding:6px;margin:2px}#motor{background:radial-gradient(ellipse,#fff,#e1e9ef)} #motor canvas{left:0;top:0} #pins{position:absolute;inset:0;pointer-events:none}#pins button{position:absolute;pointer-events:auto;font-size:11px;line-height:14px;padding:4px 6px;border-radius:5px;box-shadow:0 2px 5px #15334418}#sets{text-align:center;padding:5px;background:#e5edf1}#sets button{padding:5px 9px;margin:1px;font-size:12px}#names{display:inline-block}#sets[hidden]{display:none}@media(max-width:700px){section{height:83dvh}.bar{gap:3px}.bar select{max-width:30%}#sets button{padding:4px}} #sets button:nth-child(n+6):nth-child(-n+9){border-color:#74b8ad}#sets button{padding:5px 6px}#pins button{max-width:126px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+#layers button{font-size:12px;padding:6px;margin:2px}#motor{background:radial-gradient(ellipse,#fff,#e1e9ef)} #motor canvas{left:0;top:0} #pins{position:absolute;inset:0;pointer-events:none}#pins button{position:absolute;pointer-events:auto;font-size:11px;line-height:14px;padding:4px 6px;border-radius:5px;box-shadow:0 2px 5px #15334418}#sets{text-align:center;padding:5px;background:#e5edf1}#sets button{padding:5px 9px;margin:1px;font-size:12px}#names{display:inline-block}#sets[hidden]{display:none}@media(max-width:700px){section{height:83dvh}.bar{gap:3px}.bar select{max-width:30%}#sets button{padding:4px}} #sets button:nth-child(n+6):nth-child(-n+9){border-color:#74b8ad}#sets button{padding:5px 6px}#pins button{max-width:126px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#assemblyTools{text-align:center;padding:4px;background:#f4f7f9}#assemblyTools button{font-size:12px;padding:5px 10px;margin:1px}#assemblyTools[hidden]{display:none}.bar{gap:5px}.bar button{padding:7px;font-size:13px}@media(max-width:700px){section{height:94dvh}} </style>
 <header><b>MT<i>-07</i></b><div class=title>零件圖鑑</div><span>MT07A　/　1XBD</span><input id=q type=search placeholder="搜尋全部零件名稱、料號或圖組"></header>
 <main><aside><h3>圖組目錄　<small>47 FIGURES</small></h3><div class=scroll id=nav></div></aside>
-<section><div class=bar><strong id=title></strong><select id=sel></select><button class=on id=whole>整車 3D</button><button id=engine>引擎拆解</button><button id=explode>3D 爆炸圖</button><button hidden id=three>3D 示意</button><button id=flat>原圖</button><button id=tags>項次</button></div>
+<section><div class=bar><strong id=title></strong><select id=sel></select><button class=on id=whole>整車 3D</button><button id=assembly>引擎總成</button><button id=engine>引擎拆解</button><button id=explode>3D 爆炸圖</button><button hidden id=three>3D 示意</button><button id=flat>原圖</button><button id=tags>項次</button></div>
 <div id=sets hidden></div><button hidden id=names>標籤</button><div id=area><div hidden id=motor style="position:absolute;inset:0;touch-action:none"></div><canvas id=cv></canvas></div>
 <div id=layers hidden style="text-align:center"><button id=solo>單獨檢視</button></div><footer><button id=minus>−</button><span id=pct></span><button id=plus>＋</button><button id=reset>重設</button> 分離 <input id=depth type=range min=0 max=100 value=32><span id=hint></span></footer>
 <div id=msg></div></section>
@@ -324,6 +324,68 @@ let az=.44,alt=.18,dist=3050,target=V(665,583,0),focus=[],ray=new T.Raycaster,do
 let scope=0,amount=0,anim=0,showNames=true
 const presets=['整車','前輪','後輪','引擎','油箱','汽缸頭','曲軸活塞','氣門','凸輪正時'],centers=[[665,583,0],[1400,300,0],[0,315,0],[775,478,0],[845,870,0],[0,22,0],[0,49,0],[0,10,0],[0,-15,0]]
 const overlay=document.createElement('div');overlay.id='pins';el.append(overlay)
+let skin=1
+{
+function casing(f,k,x,y,z){part(f,k,x,y,z);Object.assign(group.userData,{detail:true,extra:true,skin:true})}
+const cast=0x475566,satin=0x778899
+casing(12,1,0,-110,190)
+function deck(y,H,w,d,col){
+let a=new T.Shape
+a.moveTo(-w+18,-d);for(let [x,z] of [[w-18,-d],[w,-d+18],[w,d-18],[w-18,d],[-w+18,d],[-w,d-18],[-w,-d+18]])a.lineTo(x,z);a.closePath()
+for(let x of [-49,49]){let h=new T.Path;h.absarc(x,0,40.25,0,2*pi,true);a.holes.push(h)}
+for(let x of [-94,0,94])for(let z of [-48,48]){let h=new T.Path;h.absarc(x,z,4,0,2*pi,true);a.holes.push(h)}
+add(new T.ExtrudeGeometry(a,{depth:H,bevelEnabled:false}),col,[0,y,0]).rotation.x=-pi/2
+}
+deck(52,121,109,62,cast)
+for(let i=0;i<6;i++)deck(62+i*18,3,114,66,satin)
+for(let x of [-93,-51,0,51,93])for(let s of [-1,1])rod([x,49,s*61],[x,170,s*61],5,satin)
+shell([[-111,-20,76,83],[-89,-24,100,97],[75,-24,100,97],[113,-19,79,83]],cast)
+box([0,-119,0],182,28,145,black)
+for(let i=-4;i<=4;i++)box([i*19,-132,0],6,13,132,cast)
+for(let s of [-1,1]){
+ casing(13,1,s*230,-35,0)
+ function cyl(x,r,l,c,N=48){rod([s*x,0,0],[s*(x+l),0,0],r,c,r,N)}
+ cyl(112,84,25,black);cyl(137,74,16,cast);cyl(153,58,5,black);cyl(158,35,4,satin)
+ for(let i=0;i<10;i++){let y=78*cs(i*pi/5),z=78*sn(i*pi/5);rod([s*135,y,z],[s*143,y,z],5,metal,5,6)}
+}
+casing(1,11,0,235,0)
+box([0,286,0],219,65,154,cast);box([0,248,0],219,14,146,satin);box([0,232,0],220,22,141,cast)
+for(let s of [-1,1])rod([109,312,s*43],[-109,312,s*43],26,cast)
+for(let s of [-1,1])for(let u of [-1,1])rod([s*85,301,u*62],[s*85,334,u*62],9,ironColor())
+function ironColor(){return 0x344054}
+part(4,12,-182,65,0);Object.assign(group.userData,{detail:true,extra:true})
+let path=new T.CatmullRomCurve3([[281,-81],[315,-46],[315,46],[281,81],[180,57],[36,26],[0,22],[-21,0],[0,-22],[36,-26],[180,-57]].map(([y,z])=>V(-123,y,z)),true)
+add(new T.TubeGeometry(path,210,4,8,true),dark)
+for(let p of path.getSpacedPoints(114))rod([p.x-6,p.y,p.z],[p.x+6,p.y,p.z],3,metal,3,8)
+rod([-129,0,0],[-117,0,0],20,gold)
+}
+function isCover(d){return d.skin||d.f===1&&[1,11,16,17,18,20,21,22].includes(d.k)}
+function assembled(d){
+ let {f,k,mid}=d
+ if(d.extra||f===2)return V()
+ if(f===1)return V(0,203+([11,20,21,22].includes(k)?71:0),0)
+ if(f===3)return V(0,218,Math.sign(mid.z)*11)
+ return V(0,221,0)
+}
+function spread(d){
+ if(!d.detail)return V();if(d.extra)return d.dir
+ let {f,k,dir}=d
+ if(f===1&&[11,20,21,22].includes(k))return V(0,235+(k===21?60:k===22?32:k===20?-24:0),0)
+ return dir.clone().multiplyScalar(.52).add([V(),V(241,71,0),V(0,-80,0),V(-105,108,105),V(-85,165,-138)][f])
+}
+const panel=document.createElement('div');panel.id='assemblyTools';$('area').before(panel)
+panel.innerHTML='<button id="closed">組合</button><button id="openSet">分解</button>　<button>實體</button><button>透視</button><button>去殼</button>'
+function toggleAssembly(t){clearHide();go(t)}
+$('closed').onclick=()=>toggleAssembly(0);$('openSet').onclick=()=>toggleAssembly(1)
+for(let i=0;i<3;i++)panel.children[2+i].onclick=()=>{skin=i;drawBike()}
+function assemblyView(){
+ cancelAnimationFrame(anim);clearHide();scope=9;amount=0;skin=1;focus=[];az=-.79;alt=.26;$('depth').value=0;frameScene();load(1);view(true)
+}
+$('assembly').onclick=assemblyView
+
+
+
+
 const axes=new T.Group;scene.add(axes)
 for(let f=1;f<=4;f++)for(let r of D[f-1].rows)if(!groups.some(a=>a.userData.detail&&a.userData.f===f&&a.userData.k===r[0]))throw Error('Missing '+f+' '+r[0])
 for(let a of groups){
@@ -332,7 +394,7 @@ for(let a of groups){
  let line=new T.Line(new T.BufferGeometry().setFromPoints([V(),V()]),new T.LineDashedMaterial({color:0x537582,dashSize:12,gapSize:10,transparent:true,opacity:.58}))
  axes.add(line);a.userData.line=line
 }
-function included({f,k,detail}){if(scope>=5||detail)return !!detail&&scope===f+4;return [true,f===29||f===30,(f===31&&k!==21)||f===32,f<=13,f===26||f===27][scope]}
+function included({f,k,detail,extra}){if(scope===9)return !!detail&&(extra||!(f===4&&k===12));if(extra)return false;if(scope>=5||detail)return !!detail&&scope===f+4;return [true,f===29||f===30,(f===31&&k!==21)||f===32,f<=13,f===26||f===27][scope]}
 function offset({f,k,dir,mid}){
  if(scope>=5)return dir;let s=Math.sign(mid.z)||1
  if(scope===1||scope===2){
@@ -349,9 +411,18 @@ function offset({f,k,dir,mid}){
 }
 function positionGroup(a){
  let d=a.userData;a.visible=included(d)&&(!isolated||focus.includes(a))&&!hidden.has(category(a))
- a.position.copy(offset(d)).multiplyScalar(amount)
- let l=d.line;l.visible=a.visible&&!isolated&&amount>.03&&a.position.length()>25&&(scope&&scope<5||focus.includes(a)||[19,26,28,29,31,12,6,42,11].includes(d.f))
- if(l.visible){let p=d.mid,q=p.clone().add(a.position),at=l.geometry.attributes.position;at.setXYZ(0,p.x,p.y,p.z);at.setXYZ(1,q.x,q.y,q.z);at.needsUpdate=true;l.frustumCulled=false;l.computeLineDistances()}
+ let base=scope===9?assembled(d):V()
+ if(d.detail&&d.f===3){a.rotation.x=scope===9?.246*Math.sign(d.mid.z):0}
+ a.position.copy(scope===9?spread(d):offset(d)).multiplyScalar(amount).add(base)
+ if(d.detail&&isCover(d)){
+ let fade=scope===9&&!isolated&&!focus.includes(a)
+ if(fade&&skin===2)a.visible=false
+ for(let m of a.children){let mat=m.material,see=fade&&skin===1
+ if(mat.transparent!==see){mat.transparent=see;mat.opacity=see?.13:1;mat.depthWrite=!see;mat.needsUpdate=true}}
+ }
+ 
+ let l=d.line;l.visible=a.visible&&!isolated&&amount>.03&&a.position.distanceTo(base)>25&&(scope!==9||focus.includes(a))&&(scope&&scope<5||focus.includes(a)||[19,26,28,29,31,12,6,42,11].includes(d.f))
+ if(l.visible){let p=d.mid.clone().add(base),q=d.mid.clone().add(a.position),at=l.geometry.attributes.position;at.setXYZ(0,p.x,p.y,p.z);at.setXYZ(1,q.x,q.y,q.z);at.needsUpdate=true;l.frustumCulled=false;l.computeLineDistances()}
 }
 function annotate(w,h){
  overlay.replaceChildren()
@@ -359,8 +430,8 @@ function annotate(w,h){
  let used=new Set,cols=[[],[]]
  for(let a of [...focus,...groups]){
  let {f,k,mid}=a.userData,key=f+'-'+k
- if(!a.visible||used.has(key)||(!scope&&!focus.includes(a)&&!['26-1','28-1','29-1','31-1','12-1','6-1','42-1','11-1','19-1','25-1','33-1'].includes(key)))continue
- let p=mid.clone().add(a.position).project(cam),x=(p.x+1)*w/2,y=(1-p.y)*h/2
+ if(scope===9&&!focus.includes(a)&&!['1-1','1-11','2-1','2-2','2-6','3-1','3-2','4-1','4-12','12-1','13-1'].includes(key))continue;if(!a.visible||used.has(key)||(!scope&&!focus.includes(a)&&!['26-1','28-1','29-1','31-1','12-1','6-1','42-1','11-1','19-1','25-1','33-1'].includes(key)))continue
+ let p=mid.clone().applyQuaternion(a.quaternion).add(a.position).project(cam),x=(p.x+1)*w/2,y=(1-p.y)*h/2
  if(x<0||x>w||y<0||y>h||p.z>1)continue
  let side=x>w/2?1:0;if(scope>=5&&cols[side].length>cols[1-side].length+2)side=1-side
  if(cols[side].length>=Math.floor((h-12)/30))continue
@@ -376,7 +447,7 @@ function annotate(w,h){
  })})
  overlay.insertAdjacentHTML('afterbegin','<svg width="100%" height="100%">'+svg+'</svg>')
 }
-function frameScene(){target.set(...centers[scope]);if(!scope)target.y+=amount*178;dist=[3050,1700,1700,2100,1500,640,840,500,830][scope]+amount*[2470,2100,2100,1260,1150,390,650,310,460][scope];$('pct').textContent=Math.round(amount*100)+'% 分離'}
+function frameScene(){if(scope===9){target.set(0,108+amount*42,0);dist=1110+amount*1040;return}target.set(...centers[scope]);if(!scope)target.y+=amount*178;dist=[3050,1700,1700,2100,1500,640,840,500,830][scope]+amount*[2470,2100,2100,1260,1150,390,650,310,460][scope];$('pct').textContent=Math.round(amount*100)+'% 分離'}
 function go(t,auto=true){
  cancelAnimationFrame(anim);let start=performance.now(),from=amount
  function step(now){let p=auto?Math.min(1,(now-start)/640):1;amount=from+(t-from)*p*p*(3-2*p);$('depth').value=amount*100;frameScene();drawBike();if(p<1)anim=requestAnimationFrame(step)}
@@ -398,30 +469,34 @@ gl.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()
 let R=dist*Math.max(1,1.12/cam.aspect)
 cam.position.copy(target).add(V(R*sn(az)*cs(alt),R*sn(alt),R*cs(az)*cs(alt)));cam.lookAt(target)
 for(let g of groups){positionGroup(g);for(let m of g.children)m.material.emissive.set(focus.includes(g)?0x006846:0)}
-$('engine').classList.toggle('on',scope>=5)
+panel.hidden=scope!==9;$('assembly').classList.toggle('on',scope===9)
+ for(let i=0;i<5;i++)panel.children[i].classList.toggle('on',i<2?amount===i:i===skin+2)
+ $('engine').classList.toggle('on',scope>=5&&scope<9)
 for(let b of $('layers').children)if(b.id!=='solo')b.hidden=scope>=5
 gl.render(scene,cam);annotate(w,h)
-$('sets').hidden=el.hidden||!amount&&!scope;$('names').classList.toggle('on',showNames);$('explode').classList.toggle('on',amount>0);$('whole').classList.toggle('on',!amount);[...$('sets').children].forEach((b,i)=>{if(i<9)b.classList.toggle('on',scope===i)})
-if(scope>=5) $("msg").textContent="引擎拆解示意 · 點零件或右側項次，再按單獨檢視 · 尺寸與分離方向為估算";else if(amount>0)$('msg').textContent='圖組 · 項次　｜　點標籤查料號 · 位置及拆分方向為示意，非維修順序'
+$('sets').hidden=el.hidden||!amount&&!scope;$('names').classList.toggle('on',showNames);$('explode').classList.toggle('on',amount>0);$('whole').classList.toggle('on',!amount&&!scope);[...$('sets').children].forEach((b,i)=>{if(i<9)b.classList.toggle('on',scope===i)})
+if(scope===9){$('pct').textContent=Math.round(amount*100)+'% 分離';$('msg').textContent='引擎總成示意 · 四組共用定位，外殼及裝配間隙為估算 · 點上方圖組深入拆解'}else if(scope>=5) $("msg").textContent="引擎拆解示意 · 點零件或右側項次，再按單獨檢視 · 尺寸與分離方向為估算";else if(amount>0)$('msg').textContent='圖組 · 項次　｜　點標籤查料號 · 位置及拆分方向為示意，非維修順序'
 }
 let hidden=new Set,category=g=>{let f=g.userData.f;return [26,27].includes(f)?'油箱與護蓋':[20,21,28,43].includes(f)?'車身與座墊':[19,22,23].includes(f)?'車架與後臂':f<=13?'引擎與管路':f>=29&&f<=32?'輪組與煞車':'其他'}
 for(let name of new Set(groups.map(category))){let b=document.createElement('button');b.textContent=name;b.className='on';b.onclick=()=>{if(hidden.has(name))hidden.delete(name);else hidden.add(name);b.classList.toggle('on',!hidden.has(name));drawBike()};$('layers').append(b)}
 function clearHide(){hidden.clear();for(let b of $('layers').children)if(b.id!=="solo")b.classList.add('on');isolated=false;$('solo').classList.remove('on')}
-function view(active){if(!active){$("engine").classList.remove("on");cancelAnimationFrame(anim);$("sets").hidden=true;$("explode").classList.remove("on")};el.hidden=!active;cv.hidden=active;$('layers').hidden=!active;$('whole').classList.toggle('on',active);$('tags').hidden=active
+function view(active){panel.hidden=!active||scope!==9;$("assembly").classList.toggle("on",active&&scope===9);if(!active){$("engine").classList.remove("on");cancelAnimationFrame(anim);$("sets").hidden=true;$("explode").classList.remove("on")};el.hidden=!active;cv.hidden=active;$('layers').hidden=!active;$('whole').classList.toggle('on',active);$('tags').hidden=active
  if(active){$('depth').disabled=false;$('hint').textContent='拖曳旋轉 · 右鍵平移 · 滾輪縮放';$('msg').textContent='整車外觀近似建模 · 點選總成查料號，未獨立建模的項次請見原圖';$('flat').classList.remove('on');$('pct').textContent=Math.round(305000/dist)+'%';drawBike()}
  else{mode=false;render()}}
 function select(f,k,move){
 cancelAnimationFrame(anim)
-if(move&&f<=4&&scope!==f+4){scope=f+4;amount=1;$('depth').value=100;frameScene();drawBike()}
+if(scope===9&&groups.some(g=>g.userData.f===f&&g.userData.k===k&&included(g.userData))){
+ let was=isolated;clearHide();if(was)frameScene();focus=groups.filter(g=>g.userData.f===f&&g.userData.k===k&&included(g.userData));view(true);return}
+ if(move&&f<=4&&scope!==f+4){scope=f+4;amount=1;$('depth').value=100;frameScene();drawBike()}
 if(move&&f>4&&scope>=5){scope=0;amount=0;$('depth').value=0;frameScene();drawBike()}
-focus=groups.filter(g=>g.userData.f===f&&g.userData.k===k&&!!g.userData.detail===(scope>=5));clearHide()
+focus=groups.filter(g=>!g.userData.extra&&g.userData.f===f&&g.userData.k===k&&!!g.userData.detail===(scope>=5));clearHide()
 if(scope>=5){view(true);return}
  if(!focus.length){view(false);return}
  if(move){if(!included({f,k})){scope=0;drawBike()}let bounds=new T.Box3;for(let g of focus)bounds.expandByObject(g);bounds.getCenter(target);dist=Math.max(900,bounds.getSize(V()).length()*2.35);az=target.z<0?2.9:.24;alt=.22}
  view(true)}
 function home(){cancelAnimationFrame(anim);scope=amount=0;az=.44;alt=.18;dist=3050;target.set(665,583,0);clearHide();focus=[];$('depth').value=0;view(true)}
 $('whole').onclick=home;$('flat').onclick=()=>{reset();view(false)}
-$('reset').onclick=()=>el.hidden?reset():home()
+$('reset').onclick=()=>el.hidden?reset():scope===9?assemblyView():home()
 $('solo').onclick=()=>{if(!focus.length)focus=groups.filter(a=>a.userData.f===j+1&&a.userData.k===n&&included(a.userData));if(!focus.length)return view(false);isolated=!isolated;$('solo').classList.toggle('on',isolated);if(isolated){let b=new T.Box3;focus.forEach(g=>b.expandByObject(g));b.getCenter(target);dist=Math.max(52,b.getSize(V()).length()*2.3)}else{frameScene()}view(true)}
 $('depth').oninput=()=>el.hidden?render():(isolated=false,$("solo").classList.remove("on"),go(+$("depth").value/100,false))
 function z(r){if(el.hidden)return magnify(r);dist=Math.max(35,Math.min(9500,dist/r));view(true)}
@@ -429,12 +504,12 @@ $('plus').onclick=()=>z(1.3);$('minus').onclick=()=>z(1/1.3)
 el.onwheel=e=>{e.preventDefault();z(Math.exp(-e.deltaY*.001))};el.oncontextmenu=e=>e.preventDefault()
 el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);down=[e.clientX,e.clientY,az,alt,target.clone(),e.button===2||e.shiftKey]}
 el.onpointermove=e=>{if(!down)return;let [x,y,a,b,t,p]=down,u=e.clientX-x,v=e.clientY-y;if(p){target.copy(t).add(V(-u*cs(a),v,u*sn(a)).multiplyScalar(dist*.001))}else{az=a-u*.008;alt=Math.min(1.52,Math.max(-1.52,b+v*.008))}drawBike()}
-el.onpointerup=e=>{if(!down)return;let [x,y]=down;down=null;if(Math.hypot(e.clientX-x,e.clientY-y)>5)return;let r=el.getBoundingClientRect();ray.setFromCamera({x:(x-r.left)*2/r.width-1,y:1-(y-r.top)*2/r.height},cam);let m=ray.intersectObjects(meshes.filter(m=>m.parent.visible),false)[0];if(m){let {f,k}=m.object.parent.userData;load(f-1,k);select(f,k,false)}}
+el.onpointerup=e=>{if(!down)return;let [x,y]=down;down=null;if(Math.hypot(e.clientX-x,e.clientY-y)>5)return;let r=el.getBoundingClientRect();ray.setFromCamera({x:(x-r.left)*2/r.width-1,y:1-(y-r.top)*2/r.height},cam);let m=ray.intersectObjects(meshes.filter(m=>m.parent.visible&&!m.material.transparent),false)[0];if(m){let {f,k}=m.object.parent.userData;load(f-1,k);select(f,k,false)}}
 el.onpointercancel=()=>down=null
 let old=$('parts').onclick;$('parts').onclick=e=>{let b=e.target.closest('button');if(!b)return;let a=!el.hidden||$('q').value;old(e);if(a)select(j+1,n,true)}
 Array.from($('nav').children).forEach((b,i)=>b.onclick=()=>{if(i<4)preset(i+5);else{load(i);view(false)}})
 $('sel').onchange=e=>{let i=+e.target.value;if(i<4)preset(i+5);else{load(i);view(false)}}
-$('sets').append($('names'));new ResizeObserver(drawBike).observe(el);home();if(location.hash==='#engine')preset(6)
+$('sets').append($('names'));new ResizeObserver(drawBike).observe(el);home();if(location.hash==='#engine')preset(6);if(location.hash==='#assembly')assemblyView();window.addEventListener('hashchange',()=>{if(location.hash==='#assembly')assemblyView()})
 }
 try{bike()}catch(e){console.error(e);$('motor').hidden=true;$('whole').textContent='需啟用 WebGL';$('layers').hidden=true;mode=false;render()}
 
